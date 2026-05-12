@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitZone Mumbai | Best Gym in Andheri, Bandra, Powai</title>
+<meta name="description" content="Join Mumbai's most results-driven gym. Free 1-day trial. Certified trainers, premium equipment. Andheri · Bandra · Powai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#E8001A;
+  --red-dim:#9e0012;
+  --red-glow:rgba(232,0,26,0.18);
+  --black:#080808;
+  --surface:#121212;
+  --surface2:#1a1a1a;
+  --border:rgba(255,255,255,0.07);
+  --text:#F2F2F2;
+  --muted:#666;
+  --sub:#444;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none}
+
+/* CUSTOM CURSOR */
+.cursor{position:fixed;width:10px;height:10px;background:var(--red);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s;mix-blend-mode:difference}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(232,0,26,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.15s ease;mix-blend-mode:difference}
+body:hover .cursor{opacity:1}
+
+/* NOISE OVERLAY */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:0.35}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--red)}
+
+/* TYPOGRAPHY */
+.display{font-family:'Bebas Neue',display;letter-spacing:1px;line-height:0.95}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;transition:all 0.4s}
+nav.scrolled{background:rgba(8,8,8,0.95);backdrop-filter:blur(12px);padding:14px 48px;border-bottom:0.5px solid var(--border)}
+.nav-logo{font-family:'Bebas Neue',display;font-size:28px;letter-spacing:2px;color:#fff}
+.nav-logo span{color:var(--red)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:400;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--red);color:#fff;border:none;padding:10px 22px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:none;border-radius:2px;transition:all 0.2s}
+.nav-cta:hover{background:#ff0a20;transform:translateY(-1px)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 48px}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:0.4}
+.hero-bg-radial{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 50%,rgba(232,0,26,0.08) 0%,transparent 70%)}
+.hero-line-left{position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,transparent,var(--red),transparent)}
+
+.hero-content{position:relative;z-index:2;max-width:780px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;opacity:0;animation:fadeUp 0.6s 0.2s forwards}
+.hero-eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse-dot 2s infinite}
+.hero-eyebrow-text{font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+
+.hero-title{font-family:'Bebas Neue',display;font-size:clamp(72px,10vw,130px);line-height:0.92;margin-bottom:8px;opacity:0;animation:fadeUp 0.7s 0.4s forwards}
+.hero-title .line1{display:block;color:#fff}
+.hero-title .line2{display:block;color:var(--red)}
+.hero-title .line3{display:block;color:#fff;-webkit-text-stroke:1px rgba(255,255,255,0.3);color:transparent}
+
+.hero-sub{font-size:15px;font-weight:300;color:var(--muted);letter-spacing:4px;text-transform:uppercase;margin-bottom:40px;opacity:0;animation:fadeUp 0.7s 0.6s forwards}
+
+.hero-actions{display:flex;gap:14px;align-items:center;opacity:0;animation:fadeUp 0.7s 0.8s forwards}
+.btn-primary{background:var(--red);color:#fff;border:none;padding:16px 32px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;cursor:none;border-radius:2px;position:relative;overflow:hidden;transition:all 0.25s;animation:cta-pulse 3s 2s infinite}
+.btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);transform:translateX(-100%);transition:transform 0.4s}
+.btn-primary:hover::after{transform:translateX(100%)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(232,0,26,0.4)}
+.btn-secondary{background:transparent;color:var(--muted);border:0.5px solid var(--sub);padding:16px 28px;font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;cursor:none;border-radius:2px;transition:all 0.25s;text-decoration:none;display:inline-block}
+.btn-secondary:hover{border-color:#fff;color:#fff}
+
+.hero-stats{position:absolute;bottom:48px;left:48px;right:48px;z-index:2;display:flex;gap:48px;opacity:0;animation:fadeUp 0.7s 1.1s forwards}
+.hero-stat-num{font-family:'Bebas Neue',display;font-size:42px;color:#fff;line-height:1}
+.hero-stat-num span{color:var(--red)}
+.hero-stat-label{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.hero-stat-divider{width:0.5px;background:var(--border);align-self:stretch}
+
+/* TRUST BAR */
+#trust{padding:20px 48px;background:var(--surface);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:48px;overflow:hidden}
+.trust-item{display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0}
+.trust-icon{width:32px;height:32px;border-radius:50%;background:var(--red-glow);border:0.5px solid var(--red-dim);display:flex;align-items:center;justify-content:center;font-size:14px}
+.trust-text{font-size:12px;color:var(--muted);letter-spacing:0.5px}
+.trust-divider{width:0.5px;height:20px;background:var(--border);flex-shrink:0}
+
+/* SECTION COMMON */
+section{padding:96px 48px;position:relative}
+.section-eyebrow{font-size:10px;font-weight:500;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.section-title{font-family:'Bebas Neue',display;font-size:clamp(40px,5vw,68px);color:#fff;line-height:0.95;margin-bottom:16px}
+.section-sub{font-size:15px;font-weight:300;color:var(--muted);line-height:1.7;max-width:520px}
+
+/* PROGRAMS */
+#programs{background:var(--black)}
+.programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:56px;border:0.5px solid var(--border)}
+.program-card{background:var(--surface);padding:36px 28px;position:relative;overflow:hidden;transition:all 0.3s;cursor:none}
+.program-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--red-glow),transparent);opacity:0;transition:opacity 0.3s}
+.program-card:hover::before{opacity:1}
+.program-card:hover{background:var(--surface2)}
+.program-num{font-family:'Bebas Neue',display;font-size:64px;color:var(--red-glow);line-height:1;margin-bottom:8px;transition:color 0.3s}
+.program-card:hover .program-num{color:var(--red)}
+.program-name{font-family:'Bebas Neue',display;font-size:28px;color:#fff;margin-bottom:8px;letter-spacing:0.5px}
+.program-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:20px}
+.program-tag{display:inline-block;background:var(--red-glow);border:0.5px solid var(--red-dim);color:var(--red);font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:1px}
+
+/* REVIEWS */
+#reviews{background:var(--surface);overflow:hidden;padding:80px 0}
+.reviews-header{padding:0 48px;margin-bottom:48px}
+.reviews-track-wrap{overflow:hidden;position:relative}
+.reviews-track-wrap::before,.reviews-track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+.reviews-track-wrap::before{left:0;background:linear-gradient(to right,var(--surface),transparent)}
+.reviews-track-wrap::after{right:0;background:linear-gradient(to left,var(--surface),transparent)}
+.reviews-track{display:flex;gap:16px;animation:marquee 35s linear infinite;width:max-content;padding:0 48px}
+.reviews-track:hover{animation-play-state:paused}
+.review-card{background:var(--black);border:0.5px solid var(--border);border-radius:4px;padding:24px;width:280px;flex-shrink:0;transition:border-color 0.3s}
+.review-card:hover{border-color:var(--red-dim)}
+.review-meta{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.review-avatar{width:36px;height:36px;border-radius:50%;background:var(--red-glow);border:0.5px solid var(--red-dim);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',display;font-size:15px;color:var(--red)}
+.review-name{font-size:13px;font-weight:500;color:#fff}
+.review-verified{font-size:10px;color:var(--muted);letter-spacing:0.5px}
+.review-stars{color:var(--red);font-size:12px;margin-bottom:10px;letter-spacing:2px}
+.review-text{font-size:13px;color:var(--muted);line-height:1.6;font-style:italic}
+.reviews-rating-block{display:flex;align-items:center;gap:24px;margin-top:0}
+.rating-big{font-family:'Bebas Neue',display;font-size:72px;color:#fff;line-height:1}
+.rating-big span{color:var(--red)}
+.rating-stars{font-size:22px;color:var(--red);letter-spacing:2px;margin-bottom:4px}
+.rating-count{font-size:12px;color:var(--muted);letter-spacing:1px}
+
+/* CTA SECTION */
+#cta-section{background:var(--black);padding:0 48px 96px}
+.cta-block{background:var(--surface);border:0.5px solid var(--border);border-radius:4px;padding:64px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.cta-block::before{content:'';position:absolute;top:-50%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(232,0,26,0.12),transparent 70%);pointer-events:none}
+.cta-block-left .urgency{display:inline-flex;align-items:center;gap:8px;background:var(--red-glow);border:0.5px solid var(--red-dim);border-radius:2px;padding:6px 14px;margin-bottom:20px}
+.urgency-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse-dot 1.5s infinite}
+.urgency-text{font-size:11px;color:var(--red);letter-spacing:2px;text-transform:uppercase}
+.cta-block-left h2{font-family:'Bebas Neue',display;font-size:52px;color:#fff;line-height:0.95;margin-bottom:12px}
+.cta-block-left h2 span{color:var(--red)}
+.cta-block-left p{font-size:14px;color:var(--muted);line-height:1.7}
+
+/* LEAD FORM */
+.lead-form{display:flex;flex-direction:column;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.form-input,.form-select{background:var(--black);border:0.5px solid var(--sub);color:#fff;padding:14px 16px;font-family:'DM Sans',sans-serif;font-size:14px;border-radius:2px;outline:none;transition:border-color 0.2s;appearance:none;-webkit-appearance:none}
+.form-input:focus,.form-select:focus{border-color:var(--red)}
+.form-input::placeholder{color:var(--sub)}
+.form-select{cursor:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.form-select option{background:var(--surface2);color:#fff}
+.form-submit{background:var(--red);color:#fff;border:none;padding:16px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:none;border-radius:2px;transition:all 0.25s;position:relative;overflow:hidden;margin-top:4px}
+.form-submit:hover{background:#ff0a20;transform:translateY(-1px);box-shadow:0 8px 24px rgba(232,0,26,0.4)}
+.form-microcopy{font-size:11px;color:var(--sub);text-align:center;margin-top:4px}
+.form-success{display:none;background:rgba(0,200,100,0.08);border:0.5px solid rgba(0,200,100,0.3);border-radius:4px;padding:24px;text-align:center}
+.form-success h3{font-family:'Bebas Neue',display;font-size:28px;color:#fff;margin-bottom:6px}
+.form-success p{font-size:13px;color:var(--muted)}
+
+/* LOCATIONS */
+#locations{background:var(--surface);padding:80px 48px}
+.locations-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.location-card{background:var(--black);border:0.5px solid var(--border);border-radius:4px;padding:28px;transition:all 0.3s;position:relative;overflow:hidden}
+.location-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transition:transform 0.3s;transform-origin:left}
+.location-card:hover::after{transform:scaleX(1)}
+.location-card:hover{border-color:var(--border);transform:translateY(-3px)}
+.location-num{font-family:'Bebas Neue',display;font-size:14px;color:var(--red);letter-spacing:3px;margin-bottom:8px}
+.location-name{font-family:'Bebas Neue',display;font-size:26px;color:#fff;margin-bottom:4px}
+.location-area{font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:16px}
+.location-hours{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.location-hours::before{content:'';width:6px;height:6px;border-radius:50%;background:#00c853;flex-shrink:0;box-shadow:0 0 6px #00c853}
+
+/* FOOTER */
+footer{background:var(--black);border-top:0.5px solid var(--border);padding:40px 48px;display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-family:'Bebas Neue',display;font-size:24px;letter-spacing:2px}
+.footer-logo span{color:var(--red)}
+.footer-text{font-size:12px;color:var(--sub)}
+.footer-wa{display:inline-flex;align-items:center;gap:8px;background:rgba(37,211,102,0.1);border:0.5px solid rgba(37,211,102,0.3);color:#25d366;text-decoration:none;padding:10px 20px;border-radius:2px;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:all 0.2s}
+.footer-wa:hover{background:rgba(37,211,102,0.18);transform:translateY(-1px)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.7)}}
+@keyframes cta-pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,0,26,0)}50%{box-shadow:0 0 0 10px rgba(232,0,26,0)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes counter{from{opacity:0}to{opacity:1}}
+
+/* WHATSAPP FLOAT */
+.wa-float{position:fixed;bottom:32px;right:32px;z-index:500;width:54px;height:54px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;cursor:none;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:all 0.2s;animation:wa-bounce 3s 3s infinite}
+.wa-float:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.5)}
+.wa-float svg{width:26px;height:26px;fill:#fff}
+@keyframes wa-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:16px 20px}
+  nav.scrolled{padding:12px 20px}
+  .nav-links{display:none}
+  #hero{padding:0 20px;padding-top:80px}
+  .hero-stats{left:20px;right:20px;bottom:32px;gap:24px;flex-wrap:wrap}
+  section{padding:64px 20px}
+  .programs-grid{grid-template-columns:1fr}
+  .locations-grid{grid-template-columns:1fr}
+  .cta-block{grid-template-columns:1fr;padding:32px 24px;gap:40px}
+  footer{flex-direction:column;gap:20px;text-align:center;padding:32px 20px}
+  #trust{padding:16px 20px;gap:24px}
+  .reviews-header{padding:0 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/919999999999?text=Hi+FitZone!+I+want+my+free+trial" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">FIT<span>ZONE</span></div>
+  <ul class="nav-links">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#locations">Locations</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('cta-section').scrollIntoView({behavior:'smooth'})">Free Trial</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-bg-radial"></div>
+    <div class="hero-line-left"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      <span class="hero-eyebrow-text">Mumbai's #1 Fitness Destination</span>
+    </div>
+    <h1 class="hero-title display">
+      <span class="line1">TRAIN</span>
+      <span class="line2">HARDER.</span>
+      <span class="line3">LIVE BIGGER.</span>
+    </h1>
+    <p class="hero-sub">Andheri &nbsp;·&nbsp; Bandra &nbsp;·&nbsp; Powai</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('cta-section').scrollIntoView({behavior:'smooth'})">Claim Free Trial →</button>
+      <a class="btn-secondary" href="https://wa.me/919999999999?text=Tell+me+about+FitZone" target="_blank">Chat on WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num" data-target="1200">0<span>+</span></div>
+      <div class="hero-stat-label">Active Members</div>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div>
+      <div class="hero-stat-num" data-target="4.9" data-decimal="1">0</div>
+      <div class="hero-stat-label">Google Rating</div>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div>
+      <div class="hero-stat-num" data-target="6">0<span>+</span></div>
+      <div class="hero-stat-label">Years in Mumbai</div>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div>
+      <div class="hero-stat-num" data-target="18">0<span>+</span></div>
+      <div class="hero-stat-label">Certified Trainers</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div id="trust">
+  <div class="trust-item">
+    <div class="trust-icon">⭐</div>
+    <span class="trust-text">4.9 Google Rating · 340+ Reviews</span>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-icon">🕐</div>
+    <span class="trust-text">Open 5 AM – 11 PM · 365 Days</span>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-icon">🏆</div>
+    <span class="trust-text">Best Gym Award — Mumbai 2023 & 2024</span>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-icon">✅</div>
+    <span class="trust-text">No Lock-in Contracts</span>
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <div class="trust-icon">💪</div>
+    <span class="trust-text">Free 1-Day Trial for New Members</span>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="reveal">
+    <p class="section-eyebrow">What We Offer</p>
+    <h2 class="section-title display">PROGRAMS<br>BUILT FOR RESULTS</h2>
+    <p class="section-sub">No fluff. No gimmicks. Six science-backed training tracks designed around your specific goal.</p>
+  </div>
+  <div class="programs-grid">
+    <div class="program-card reveal reveal-delay-1">
+      <div class="program-num">01</div>
+      <div class="program-name display">Strength & Muscle</div>
+      <div class="program-desc">Progressive overload methodology. Dedicated free weight floor, power racks, competition plates. Coached by CPT-certified trainers.</div>
+      <div class="program-tag">Most Popular</div>
+    </div>
+    <div class="program-card reveal reveal-delay-2">
+      <div class="program-num">02</div>
+      <div class="program-name display">Fat Loss & Cardio</div>
+      <div class="program-desc">HIIT, metabolic circuits, and steady-state cardio zones. Treadmills, bikes, rowers, ski ergs. Nutrition tracking included.</div>
+      <div class="program-tag">High Demand</div>
+    </div>
+    <div class="program-card reveal reveal-delay-3">
+      <div class="program-num">03</div>
+      <div class="program-name display">Personal Training</div>
+      <div class="program-desc">1-on-1 sessions with elite coaches. Custom program, weekly check-ins, body composition tracking. Results guaranteed.</div>
+      <div class="program-tag">Premium</div>
+    </div>
+    <div class="program-card reveal reveal-delay-1">
+      <div class="program-num">04</div>
+      <div class="program-name display">Group Classes</div>
+      <div class="program-desc">30+ weekly classes: CrossFit, Yoga, Zumba, Boxing, Pilates. Included free with all memberships. Book via app.</div>
+      <div class="program-tag">Included</div>
+    </div>
+    <div class="program-card reveal reveal-delay-2">
+      <div class="program-num">05</div>
+      <div class="program-name display">Sports Performance</div>
+      <div class="program-desc">For athletes and sport-specific training. Plyometrics, agility, speed, and power development tracks.</div>
+      <div class="program-tag">Athletes Only</div>
+    </div>
+    <div class="program-card reveal reveal-delay-3">
+      <div class="program-num">06</div>
+      <div class="program-name display">Recovery & Mobility</div>
+      <div class="program-desc">Dedicated stretching area, foam rolling, physiotherapy sessions. Sauna access. Because recovery IS training.</div>
+      <div class="program-tag">New</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="padding:80px 0">
+  <div class="reviews-header reveal">
+    <p class="section-eyebrow">Social Proof</p>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px">
+      <h2 class="section-title display" style="margin-bottom:0">WHAT MUMBAI<br>IS SAYING</h2>
+      <div class="reviews-rating-block">
+        <div>
+          <div class="rating-big"><span>4.9</span></div>
+        </div>
+        <div>
+          <div class="rating-stars">★★★★★</div>
+          <div class="rating-count">340+ Google Reviews</div>
+          <div class="rating-count" style="margin-top:4px;color:var(--red)">Verified Members Only</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-track-wrap" style="margin-top:40px">
+    <div class="reviews-track" id="reviewsTrack">
+      <!-- Reviews duplicated for infinite scroll -->
+      <div class="review-card"><div class="review-meta"><div class="review-avatar">RM</div><div><div class="review-name">Rohit Mehta</div><div class="review-verified">Google Review · Andheri</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">"Lost 14kg in 4 months. The trainers here actually push you past what you think you're capable of. This isn't your average Mumbai gym."</div></div>
+      <div class="review-card"><div class="review-meta"><div class="review-avatar">PN</div><div><div class="review-name">Priya Nair</div><div class="review-verified">Google Review · Bandra</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">"Best equipment in Bandra by far. Open 5am which means no excuses. Clean, serious crowd, no selfie culture. Exactly what I needed."</div></div>
+      <div class="review-card"><div class="review-meta"><div class="review-avatar">AD</div><div><div class="review-name">Aakash Desai</div><div class="review-verified">Google Review · Powai</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">"Joined for the 1-day trial, converted same day. 2 years later, still here. The coaches are actually certified — not just influencers with a gym pass."</div></div>
+      <div class="review-card"><div class="review-meta"><div class="review-avatar">SJ</div><div><div class="review-name">Sneha Joshi</div><div class="review-verified">Google Review · Andheri</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">"Dark aesthetic, serious atmosphere, no nonsense. My squat went from 40kg to 90kg in 8 months with their programming. Results speak."</div></div>
+      <div class="review-card"><div class="review-meta"><div class="review-avatar">VK</div><div><div class="review-name">Vikram Khanna</div><div class="review-verified">Google Review · Powai</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">"The personal training is worth every rupee. My coach built a custom plan and checked my form on every single set. Gained 6kg muscle."</div></div>
+      <div class="review-card"><div class="review-meta"><div class="review-avatar">AS</div><div><div class="review-name">Ananya Shah</div><div class="review-verified">Google Review · Bandra</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">"The group classes alone are worth the membership. 30+ options per week. I've tried 12 different gyms in Mumbai — FitZone is in a different league."</div></div>
+      <!-- Duplicated for loop -->
+      <div class="review-card"><div class="review-meta"><div class="review-avatar">RM</div><div><div class="review-name">Rohit Mehta</div><div class="review-verified">Google Review · Andheri</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">"Lost 14kg in 4 months. The trainers here actually push you past what you think you're capable of. This isn't your average Mumbai gym."</div></div>
+      <div class="review-card"><div class="review-meta"><div class="review-avatar">PN</div><div><div class="review-name">Priya Nair</div><div class="review-verified">Google Review · Bandra</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">"Best equipment in Bandra by far. Open 5am which means no excuses. Clean, serious crowd, no selfie culture. Exactly what I needed."</div></div>
+      <div class="review-card"><div class="review-meta"><div class="review-avatar">AD</div><div><div class="review-name">Aakash Desai</div><div class="review-verified">Google Review · Powai</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">"Joined for the 1-day trial, converted same day. 2 years later, still here. The coaches are actually certified — not just influencers with a gym pass."</div></div>
+      <div class="review-card"><div class="review-meta"><div class="review-avatar">SJ</div><div><div class="review-name">Sneha Joshi</div><div class="review-verified">Google Review · Andheri</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">"Dark aesthetic, serious atmosphere, no nonsense. My squat went from 40kg to 90kg in 8 months with their programming. Results speak."</div></div>
+      <div class="review-card"><div class="review-meta"><div class="review-avatar">VK</div><div><div class="review-name">Vikram Khanna</div><div class="review-verified">Google Review · Powai</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">"The personal training is worth every rupee. My coach built a custom plan and checked my form on every single set. Gained 6kg muscle."</div></div>
+      <div class="review-card"><div class="review-meta"><div class="review-avatar">AS</div><div><div class="review-name">Ananya Shah</div><div class="review-verified">Google Review · Bandra</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">"The group classes alone are worth the membership. 30+ options per week. I've tried 12 different gyms in Mumbai — FitZone is in a different league."</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD FORM CTA -->
+<section id="cta-section">
+  <div class="cta-block reveal">
+    <div class="cta-block-left">
+      <div class="urgency">
+        <div class="urgency-dot"></div>
+        <span class="urgency-text">12 free passes left this week</span>
+      </div>
+      <h2 class="display">CLAIM YOUR<br><span>FREE DAY</span><br>PASS NOW</h2>
+      <p>No credit card. No commitment. Show up, train hard, decide after. Most people convert in the first session.</p>
+      <br>
+      <p style="font-size:13px;color:var(--sub)">✓ &nbsp;Access all 3 locations &nbsp;&nbsp; ✓ &nbsp;All equipment included<br>✓ &nbsp;1 free PT session &nbsp;&nbsp; ✓ &nbsp;No hard sell, ever</p>
+    </div>
+    <div class="cta-block-right">
+      <form class="lead-form" id="leadForm" onsubmit="submitForm(event)">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input class="form-input" type="text" placeholder="Rahul / Priya / ..." required id="fname">
+        </div>
+        <div class="form-group">
+          <label class="form-label">WhatsApp Number</label>
+          <input class="form-input" type="tel" placeholder="+91 98XXX XXXXX" required id="fphone">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Primary Goal</label>
+          <select class="form-select" required id="fgoal">
+            <option value="" disabled selected>Select your goal</option>
+            <option value="weight-loss">Weight Loss / Fat Burn</option>
+            <option value="muscle">Muscle Gain / Bulking</option>
+            <option value="endurance">Endurance / Cardio</option>
+            <option value="sports">Sports Performance</option>
+            <option value="general">General Fitness</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nearest Location</label>
+          <select class="form-select" id="flocation">
+            <option value="" disabled selected>Andheri / Bandra / Powai</option>
+            <option value="andheri">Andheri West</option>
+            <option value="bandra">Bandra West</option>
+            <option value="powai">Powai</option>
+          </select>
+        </div>
+        <button type="submit" class="form-submit">GET MY FREE PASS →</button>
+        <p class="form-microcopy">We'll WhatsApp you within 60 seconds. No spam, ever.</p>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <h3 class="display">YOU'RE IN. 🔥</h3>
+        <p>Your free pass is confirmed, <span id="successName"></span>.<br>Check WhatsApp — we'll message you in 60 seconds with your pass.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section id="locations">
+  <div class="reveal">
+    <p class="section-eyebrow">Find Us</p>
+    <h2 class="section-title display">3 LOCATIONS<br>ACROSS MUMBAI</h2>
+    <p class="section-sub">All locations open 5 AM – 11 PM, 365 days a year. Your membership works at all three.</p>
+  </div>
+  <div class="locations-grid">
+    <div class="location-card reveal reveal-delay-1">
+      <div class="location-num">LOC · 01</div>
+      <div class="location-name display">Andheri</div>
+      <div class="location-area">4th Floor, Infinity Mall, Andheri West · 400053</div>
+      <div class="location-hours">Open now · Closes 11 PM</div>
+    </div>
+    <div class="location-card reveal reveal-delay-2">
+      <div class="location-num">LOC · 02</div>
+      <div class="location-name display">Bandra</div>
+      <div class="location-area">2nd Floor, Linking Road, Bandra West · 400050</div>
+      <div class="location-hours">Open now · Closes 11 PM</div>
+    </div>
+    <div class="location-card reveal reveal-delay-3">
+      <div class="location-num">LOC · 03</div>
+      <div class="location-name display">Powai</div>
+      <div class="location-area">Ground Floor, Hiranandani Gardens, Powai · 400076</div>
+      <div class="location-hours">Open now · Closes 11 PM</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">FIT<span>ZONE</span></div>
+  <p class="footer-text">© 2025 FitZone Mumbai. All rights reserved.</p>
+  <a class="footer-wa" href="https://wa.me/919999999999?text=Hi+FitZone!" target="_blank">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp Us
+  </a>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=Math.round(rx)+'px';ring.style.top=Math.round(ry)+'px';requestAnimationFrame(animRing)}
+animRing();
+document.querySelectorAll('a,button,.program-card,.review-card,.location-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.transform='translate(-50%,-50%) scale(1.8)';ring.style.borderColor='var(--red)'});
+  el.addEventListener('mouseleave',()=>{ring.style.transform='translate(-50%,-50%) scale(1)';ring.style.borderColor='rgba(232,0,26,0.5)'});
+});
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.15});
+reveals.forEach(el=>ro.observe(el));
+
+// COUNTER ANIMATION
+function animateCounter(el){
+  const target = parseFloat(el.getAttribute('data-target'));
+  const isDecimal = el.hasAttribute('data-decimal');
+  const decimals = isDecimal ? parseInt(el.getAttribute('data-decimal')) : 0;
+  const suffix = el.querySelector('span') ? el.querySelector('span').outerHTML : '';
+  const duration = 1800;
+  const start = performance.now();
+  function update(now){
+    const progress = Math.min((now-start)/duration,1);
+    const eased = 1-Math.pow(1-progress,3);
+    const current = target*eased;
+    el.innerHTML = (decimals>0 ? current.toFixed(decimals) : Math.floor(current)) + suffix;
+    if(progress<1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+const statsObserver = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('[data-target]').forEach(animateCounter);
+      statsObserver.disconnect();
+    }
+  });
+},{threshold:0.5});
+const heroStats = document.querySelector('.hero-stats');
+if(heroStats) statsObserver.observe(heroStats);
+
+// FORM SUBMIT
+function submitForm(e){
+  e.preventDefault();
+  const name = document.getElementById('fname').value;
+  document.getElementById('successName').textContent = name;
+  document.getElementById('leadForm').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+  // In production: send to your CRM / Google Sheets via fetch()
+  console.log('Lead captured:',{
+    name: name,
+    phone: document.getElementById('fphone').value,
+    goal: document.getElementById('fgoal').value,
+    location: document.getElementById('flocation').value,
+    timestamp: new Date().toISOString()
+  });
+}
+</script>
+</body>
+</html>
